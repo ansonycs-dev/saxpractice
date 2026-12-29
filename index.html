@@ -1,0 +1,195 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SaxPractice"><meta name="theme-color" content="#183d48"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>SaxPractice 1.7.0</title><style>*{box-sizing:border-box}body{margin:0;background:#eef3f2;color:#183d48;font:17px system-ui}main{max-width:1100px;margin:auto;padding:16px}header,button{background:#183d48;color:white;border:0;border-radius:10px;padding:12px}header h1{margin:0}section{background:white;border-radius:14px;padding:18px;margin:12px 0}button,select,input{font:inherit;margin:4px;padding:10px;border-radius:8px}select,input{border:1px solid #9aafaf;max-width:100%}button{cursor:pointer}button:focus-visible{outline:3px solid orange}svg{height:auto;width:100%;display:block;background:white}nav{margin:12px 0}small{color:#53696e}#dots span{display:inline-block;width:24px;height:24px;border-radius:50%;background:#ccd8d8;margin:5px}#dots .on{background:#16836e}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid #ddd} .scroll{overflow:auto} [hidden]{display:none!important} @media(max-width:600px){main{padding:8px}section{padding:10px}button{padding:9px}} #reading:fullscreen{overflow-y:auto;height:100%;width:100%;background:white;padding:20px;margin:0;border-radius:0}#reading.expanded{position:fixed;inset:0;z-index:100;overflow:auto;margin:0;border-radius:0} .testing{background:#fff1ce;padding:10px;border-radius:8px} .rating1{color:#a12626}.rating2{color:#916000}.rating3{color:#08704c}.weekbar{background:#16836e;height:12px;border-radius:4px} #weekly p{margin:8px 0} .listenpanel{border:1px solid #b9cdca;border-radius:12px;padding:14px;margin:12px 0}.pitchbig{font-size:2.4rem;font-weight:bold}.tunetrack{height:14px;background:linear-gradient(to right,#e5b4a9 0%,#e5b4a9 40%,#91cdb6 40%,#91cdb6 60%,#e5b4a9 60%);position:relative;border-radius:8px;margin:12px 0}.tunetrack span{position:absolute;top:-4px;height:22px;width:4px;background:#183d48;left:50%;transform:translateX(-50%)}.listenpanel audio{width:100%;max-width:500px}button:disabled{opacity:.5;cursor:default}
+.assessment-panel{border:1px solid #b9cdca;border-radius:12px;padding:16px;margin:12px 0}
+.assessment-panel h3{margin:0 0 8px}.assessment-controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.assessment-controls button{margin:0}.stop-button{background:#a12626}.quiet{background:#e5efeb;color:#183d48}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:12px 0}
+.summary-grid div{background:#edf4f2;border-radius:10px;padding:12px}.summary-grid strong{font-size:1.55rem;display:block;margin-bottom:3px}
+#assessmentRows td:first-child{width:3rem}.tag-correct{color:#08704c;font-weight:600}.tag-error{color:#a12626;font-weight:600}
+#assessmentStatus,#readingStatus{min-height:1.4em;font-weight:600}.assessment-live{color:#a12626}.exam-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#examCover{padding:35px 20px;text-align:center;background:#f0f5f4;border:1px dashed #9aafaf;border-radius:12px}
+#timerPanel{position:sticky;top:0;z-index:5;background:white}#clock:empty{display:none}#clock{font-size:1.4rem;display:inline-block;margin:6px 0}#clock.urgent{color:#a12626}#clock.ready{color:#08704c}
+#readingTimer{height:8px;border-radius:10px;overflow:hidden;background:#dce7e3;margin:8px 0}#timerBar{height:100%;width:100%;background:#16836e;transition:width .1s linear}#timerBar.urgent{background:#a12626}
+nav{display:flex;flex-wrap:wrap;gap:3px}.privacy-note{font-size:.85em;color:#53696e}
+@media(max-width:600px){.assessment-panel{padding:12px}#assessmentRows td{padding:6px 4px;font-size:.86em}}
+.assessment-diagnostics{background:#edf4f2;padding:12px;border-radius:10px;margin:12px 0;overflow-wrap:anywhere}
+.assessment-diagnostics p{margin:6px 0}.assessment-diagnostics details{margin-top:8px}.save-warning{color:#916000;font-weight:600}
+#assessSequence,#assessmentCaptured{overflow-wrap:anywhere}#assessmentRawList td{white-space:nowrap}
+.reading-source{background:#edf4f2;padding:12px;border-radius:10px;margin:12px 0}
+.reading-source label{display:inline-block}
+.library-row{display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #dce7e3}
+.library-row>div{flex:1;min-width:0;overflow-wrap:anywhere}.library-row small{display:block;margin-top:4px}
+.photo-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.photo-editor label{display:block;margin:8px 0}
+.photo-editor textarea{font:16px ui-monospace,monospace;display:block;width:100%;min-height:140px;padding:10px;border:1px solid #9aafaf;border-radius:8px;resize:vertical}
+.photo-editor input[type=text]{width:min(100%,480px)}.score-photo{display:block;width:var(--score-zoom,100%);max-width:none;height:auto;margin:6px 0 15px;background:white;image-orientation:from-image}
+#photoScore{overflow:auto;max-width:100%;background:#eff3f2;padding:4px}
+#photoPreview{max-height:500px;overflow:auto}#photoPreview img{display:block;max-width:100%;margin:6px auto}
+#readCaptured{overflow-wrap:anywhere}#readingBars td,#readingResultRows td{white-space:nowrap}.bar-review{background:#fff3db}
+#readCaptureControls{display:inline-flex;align-items:center;padding:0}#readCaptureLive{color:#a12626;font-size:.85em}
+#timerPanel{padding:0;background:#fff;z-index:9}#readAssessment{padding:5px 0 6px;border-bottom:1px solid #b9cdca;margin:0}
+#readAssessment .assessment-controls{gap:6px}#readAssessment button{padding:8px 12px;margin:0;font-size:.92em}
+#readAssessStatus{font-size:.8em;color:#53696e;line-height:1.25}
+#readFinish:disabled{display:none}
+#readAssessment:has(#readCaptureControls:not([hidden])) #readStartAssessment{display:none}
+#readAssessment:has(#readCaptureControls:not([hidden])) #readAssessStatus{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#timerPanel:has(#readCaptureControls:not([hidden])) #clock{display:none}
+#photoZoomWrap{margin:0;padding:0}#photoZoomWrap select{padding:5px 8px;margin:2px 4px 4px}
+#photoScore{padding:0}#photoScore .score-photo:first-child{margin-top:0}
+@media(max-width:600px){#readAssessment button{padding:7px 9px;font-size:.86em}#readCaptureLive{font-size:.78em}}
+.reading-results{border-top:1px solid #c4d8d2;margin-top:16px;padding-top:12px}
+.score-key{display:flex;gap:12px;flex-wrap:wrap;font-size:.88em}.score-key span:before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:5px;border-radius:50%;background:currentColor}
+@media(max-width:600px){.library-row{flex-wrap:wrap}.library-row>div{flex-basis:100%}.library-row button{flex:1}}
+#readSignal{display:inline-flex;align-items:center;gap:4px;font-size:.75em;color:#53696e;white-space:nowrap}
+#readSignal meter{width:55px;height:12px;accent-color:#16836e}
+#readDiagPanel audio{width:100%;max-width:540px}
+#readDiagPanel p{margin:8px 0}
+#readDiagPanel td,#readDiagPanel th{font-size:.9em}
+#readDiagPanel .assessment-controls{margin:8px 0}
+
+/* Tablet score view and accessible touch controls. */
+main{padding-top:max(16px,env(safe-area-inset-top));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));padding-bottom:max(16px,env(safe-area-inset-bottom))}
+button,select,input[type=button]{min-height:44px}
+#timerPanel{box-shadow:0 2px 4px #183d480a;padding-top:4px}
+#scoreViewActions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:0 2px 3px}
+#scoreViewActions button,#scoreViewActions select{margin:0;padding:6px 10px;font-size:.9em;min-height:44px}
+#photoZoomWrap{display:flex;align-items:center;gap:3px;margin:0}
+#timerPanel:has(#scoreViewActions){display:block}
+#reading.score-view{position:fixed;inset:0;z-index:100;overflow-y:auto;overscroll-behavior:contain;background:white;margin:0;border-radius:0;padding:8px max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));}
+#reading.score-view>h2,#reading.score-view>label,#reading.score-view>.reading-source,#reading.score-view>#examControls,#reading.score-view>#learningControls,#reading.score-view>#readingStatus,#reading.score-view>#examCover{display:none!important}
+#reading.score-view #readingMusic>h3,#reading.score-view #readingMusic>#groupGuide{display:none}
+#reading.score-view #timerPanel{top:0;padding-top:max(4px,env(safe-area-inset-top));z-index:20}
+#reading.score-view #readSignal{white-space:normal}
+#photoScore.fit-page .score-photo{width:auto;max-width:100%;max-height:calc(100vh - 150px);max-height:max(240px,calc(100dvh - 150px));object-fit:contain;margin:0 auto 8px}
+#photoScore.fit-page{overflow-x:hidden}
+#reading.score-view #photoScore{background:white}
+body.score-view-open{overflow:hidden}
+@media (orientation:portrait) and (min-width:650px){main{max-width:100%;padding:10px}#reading,#myMusic,#listen,#micCheck{padding:12px}#reading.score-view{padding:5px}#reading.score-view #photoScore.fit-page .score-photo{max-height:max(320px,calc(100dvh - 145px))}}
+#micCheck{max-width:850px;margin-left:auto;margin-right:auto}
+#micMeterPanel{padding:18px;background:#edf4f2;border-radius:12px;margin:14px 0}
+#micCheckMeter{display:block;width:100%;height:24px;accent-color:#16836e}
+#micCheckLevel{font-size:1.35rem;font-weight:bold;display:block;margin:6px 0}
+#micCheckPrompt{font-size:1.12rem;font-weight:600;margin:10px 0}
+#micCheckResults th,#micCheckResults td{font-size:.9em}
+#micCheckProgress{width:100%;height:10px;accent-color:#16836e}
+#micCheckSaved{margin-bottom:0}
+</style><main><header><h1>SaxPractice <small style="color:white">1.7.0</small></h1>Grade 7 · Alto saxophone · April 2027</header><p class="testing"><label><input id="testing" type="checkbox" onchange="toggleTesting()"> Testing mode — do not save attempts</label></p><nav><button onclick="tab('scales')">Scales</button><button onclick="tab('reading')">Sight-reading</button><button onclick="tab('myMusic')">My exercises</button><button onclick="tab('progress')">Progress</button><button onclick="tab('listen')">Listen &amp; record</button><button onclick="tab('micCheck')">Mic check</button></nav><section id="scales"><h2>Technical practice</h2><label>Category <select id="category" onchange="filter()"></select></label><label>Exercise <select id="exercise" onchange="choose()"></select></label><button onclick="randomScale()">Random question</button><label>Articulation <select id="art" onchange="choose()"><option>Slurred</option><option>Legato-tongued</option><option>Staccato</option></select></label><label>Mode <select id="mode" onchange="choose()"><option>Learning</option><option>Practice</option><option>Exam</option></select></label><label>Direction <select id="direction" onchange="choose()"><option>Both directions</option><option>Ascending</option><option>Descending</option></select></label><button onclick="speakQuestion()">Speak question</button><h3 id="question"></h3><button onclick="reveal()">Show / hide guide</button><div id="guide"><div id="scaleScore"></div><p id="names"></p><p id="tip"></p><p id="tempoGuide"></p><label>Reference speed <select id="scaleSpeed"><option value="1">100%</option><option value=".75">75%</option><option value=".5" selected>50%</option><option value=".25">25%</option></select></label><button onclick="playScale()">Play reference (concert pitch)</button><div><label>Individual written note <select id="singleNote"></select></label><button onclick="playSingle()">Play note (3 seconds)</button></div></div><div class="assessment-panel" id="assessmentPanel">
+<h3>Automatic note assessment <small>Experimental</small></h3>
+<p>Play the selected exercise slowly and evenly. Hold test notes for 1–3 seconds; leave a short quiet gap between repeated pitches. The app checks notes, not tempo.</p>
+<label><input id="assessTestMode" type="checkbox"> Testing mode — do not save attempts</label>
+<p id="assessSaveMode" class="privacy-note"></p>
+<div class="assessment-controls"><button id="assessStart" onclick="beginAssessment()">Start assessment</button><button id="assessFinish" onclick="finishAssessment()" disabled>Finish &amp; assess</button><button class="quiet" id="assessCancel" onclick="cancelAssessment('Cancelled — nothing saved.')" disabled>Cancel</button></div>
+<p id="assessmentStatus" role="status">Ready. Microphone off.</p>
+<p id="assessLive" aria-live="off" hidden></p>
+<div id="assessDiagnostics" class="assessment-diagnostics" hidden>
+<p><strong>Raw microphone pitch:</strong> <span id="assessRaw">—</span></p>
+<p id="assessCandidate"></p>
+<p><strong>Confirmed note sequence:</strong> <span id="assessSequence">—</span></p>
+<p id="assessFiltered"></p>
+<details><summary>Recent raw changes</summary><p id="assessRecent">—</p></details>
+</div>
+<div id="assessmentResults" hidden>
+<h4 id="assessmentTitle"></h4>
+<div class="summary-grid"><div><strong id="assessmentAccuracy">—</strong><small>Note accuracy</small></div><div><strong id="assessmentMatches">—</strong><small>Correct notes</small></div><div><strong id="assessmentIntonation">—</strong><small>Mean absolute tuning error</small></div></div>
+<p id="assessmentCounts"></p>
+<p id="assessmentCaptured"></p>
+<details><summary>Detected notes and frequencies (before matching)</summary>
+<div class="scroll"><table><thead><tr><th>Capture</th><th>Written</th><th>Concert</th><th>Frequency</th><th>Intonation</th></tr></thead><tbody id="assessmentRawList"></tbody></table></div>
+<p id="assessmentQuality" class="privacy-note"></p></details><p id="assessmentFeedback"></p>
+<div class="scroll"><table><thead><tr><th>Note</th><th>Expected (written)</th><th>Detected (written)</th><th>Result</th><th>Tuning</th></tr></thead><tbody id="assessmentRows"></tbody></table></div>
+<p id="assessmentSave" role="status"></p></div>
+<p class="privacy-note">No recording is uploaded or retained by this assessment. Short notes and true rapid octave leaps may be missed; pitch and intonation are experimental. Rhythm and articulation are not graded.</p>
+</div><div class="ratings"></div></section><section id="reading" hidden>
+<h2>Sight-reading</h2>
+<label>Mode <select id="readingMode" onchange="setReadingMode()"><option value="exam" selected>Examination</option><option value="learning">Learning</option></select></label>
+<div class="reading-source">
+<label>Source <select id="readingSource" onchange="readingSourceChanged()"><option value="generated">Generated exercises</option><option value="photo">My uploaded photos</option></select></label>
+<label id="readingPhotoWrap" hidden>Exercise <select id="readingPhoto" onchange="readingSourceChanged()"><option value="">Random saved exercise</option></select></label>
+<button class="quiet" onclick="tab('myMusic')">Manage my exercises</button>
+<div><label id="meterWrap">Meter <select id="meter"><option>Random</option><option>4/4</option><option>3/4</option><option>2/4</option><option>3/8</option><option>6/8</option><option>9/8</option><option>5/8</option><option>5/4</option><option>7/8</option><option>7/4</option></select></label><label id="difficultyWrap">Difficulty <select id="difficulty"><option>Grade 7 practice</option><option>Warm-up</option></select></label></div>
+<label><input type="checkbox" id="readingAuto" checked> Automatically listen after exam preparation</label>
+<p class="privacy-note" id="readingAutoHint"></p>
+<label><input id="readingOnsets" type="checkbox" checked> Improved repeated-note detection (experimental)</label>
+<details id="readDiagSettings"><summary>Diagnostic recording (optional)</summary>
+<label><input id="readDiagEnabled" type="checkbox"> Capture this assessment for troubleshooting</label>
+<p class="privacy-note">Records microphone audio and detector sample windows only while listening. Completed diagnostic assessments do not enter practice history. Data stays temporary on this device until you download it. Files include the exercise's note reference and can be large (usually up to about 80 MB).</p>
+<label>Open a saved diagnostic <input id="readDiagImport" type="file" accept=".saxdiag" onchange="importReadingDiagnostic(this)"></label>
+<p id="readDiagImportStatus" role="status" class="privacy-note"></p>
+</details>
+</div>
+<div id="examControls" class="exam-controls"><button id="examStart" onclick="startReadingExam()">Start exercise &amp; 30-second preparation</button><button id="examCancel" class="quiet" onclick="resetReadingExam()" hidden>Cancel / hide exercise</button></div>
+<div id="learningControls" hidden><button id="learningNew" onclick="newLearningExercise()">Open exercise</button><button onclick="prep()">30-second preparation</button><span id="readingReferenceAudio"><label>Reference speed <select id="readingSpeed"><option value="1">100%</option><option value=".75">75%</option><option value=".5">50%</option><option value=".25">25%</option></select></label><button onclick="playReading()">Reference audio</button></span></div>
+
+<p id="readingStatus" role="status">Ready — music hidden.</p>
+<div id="examCover"><h3>Music hidden</h3><p>Start when you are ready. The score and 30-second timer will appear together.</p></div>
+<div id="readingMusic" hidden><h3 id="piece"></h3><p id="groupGuide"></p>
+
+<div id="timerPanel"><div id="scoreViewActions"><button id="scoreViewToggle" class="quiet" onclick="fullReading()">Score view</button><div id="photoZoomWrap" hidden><label>Photo zoom <select id="photoZoom" onchange="setPhotoFit(this.value)"><option value="100%">Fit width</option><option value="page">Fit whole page</option><option value="125%">125%</option><option value="150%">150%</option><option value="200%">200%</option></select></label></div></div><strong id="clock"></strong><div id="readingTimer" hidden><div id="timerBar"></div></div>
+<div id="readAssessment" hidden><div class="assessment-controls">
+<button id="readStartAssessment" onclick="startLearningAssessment()">Start assessment</button>
+<button id="readFinish" onclick="finishReadingCapture()" disabled>Finish &amp; assess</button>
+<button id="readCancelAssessment" class="quiet" onclick="cancelReadingCapture()" hidden>Cancel</button>
+<button id="readViewResults" class="quiet" onclick="document.getElementById('readResults').scrollIntoView({block:'start'})" hidden>View results</button>
+<span id="readCaptureControls" hidden><strong id="readCaptureLive" aria-live="off">Listening…</strong> <span id="readSignal"><meter id="readSignalMeter" min="0" max="1" value="0" aria-label="Microphone input level"></meter><span id="readSignalText">Quiet</span></span></span>
+<span id="readAssessStatus" role="status">Ready.</span>
+</div></div></div>
+<div id="score"></div><div id="photoScore" hidden></div>
+<p class="score-key" id="readColorLegend" hidden><span style="color:#15803d">Correct pitch</span><span style="color:#b42318">Wrong or missing</span><span style="color:#a45a00">Timing needs review</span></p>
+</div>
+<div id="readResults" class="assessment-panel reading-results" hidden>
+<h3>Assessment results</h3>
+<div class="summary-grid"><div><strong id="readingAccuracy">—</strong><small>Note accuracy</small></div><div><strong id="readingRhythm">—</strong><small>Rhythm consistency</small></div><div><strong id="readingIntonation">—</strong><small>Intonation (±15¢)</small></div></div>
+<p id="readCounts"></p><p id="readOnsetSummary" class="privacy-note"></p><p id="readTempo"></p><p id="readCoverage"></p><p id="readTuning"></p><button id="readDiagJump" class="quiet" hidden onclick="document.getElementById('readDiagPanel').scrollIntoView({block:'start'})">View diagnostic recording</button>
+<h4>Bar-by-bar feedback</h4><div class="scroll"><table><thead><tr><th>Bar</th><th>Correct</th><th>Pitch issues</th><th>Timing issues / checked</th><th>Out of tune</th></tr></thead><tbody id="readingBars"></tbody></table></div>
+<details><summary>Note-by-note results and estimated note lengths</summary><div class="scroll"><table><thead><tr><th>Bar</th><th>Expected</th><th>Detected</th><th>Pitch</th><th>Interval error</th><th>Detected length</th><th>Tuning</th></tr></thead><tbody id="readingResultRows"></tbody></table></div><p id="readCaptured"></p><p id="readQuality" class="privacy-note"></p></details>
+<p id="readConfidence" class="privacy-note"></p>
+<p id="readSaved" role="status"></p>
+</div>
+<div id="readDiagPanel" class="assessment-panel" hidden>
+<h3>Diagnostic recording</h3><p id="readDiagSummary"></p><p id="readDiagStatus" role="status" class="privacy-note"></p>
+<audio id="readDiagAudio" controls hidden></audio>
+<div class="assessment-controls"><button id="readDiagExport" onclick="downloadReadingDiagnostic()" disabled>Save diagnostic file</button><button id="readDiagSaveAudio" class="quiet" onclick="downloadReadingDiagnosticAudio()" disabled>Save audio</button><button id="readDiagReplay" onclick="replayReadingDiagnostic()" disabled>Compare detectors</button><button id="readDiagDiscard" class="quiet" onclick="discardReadingDiagnostic()">Discard</button></div>
+<div id="readDiagComparison" hidden><h4>Same captured input · detector comparison</h4><div class="scroll"><table><thead><tr><th>Detector</th><th>Correct</th><th>Wrong</th><th>Missing</th><th>Extra</th><th>Accuracy</th><th>Rhythm</th></tr></thead><tbody id="readDiagComparisonRows"></tbody></table></div><p id="readDiagComparisonNote" class="privacy-note"></p></div>
+<p class="privacy-note">Reassessment uses the original sample windows and timing, not microphone playback. It never saves a practice attempt. Share a diagnostic file only if you want help investigating the recording.</p></div>
+<p class="privacy-note">Pitch, timing and tuning estimates are practice indicators, not ABRSM marks. Rhythm uses matched note onsets, including rest intervals; exact note lengths, articulation, dynamics and tone are not graded. Microphone audio is never uploaded by this app. Optional diagnostic recordings are temporary unless downloaded.</p>
+<div id="readingRatings" hidden><div class="ratings"></div></div><small>Generated exercises are original practice material, not official exam specimens. Uploaded scores are yours to manage.</small>
+</section>
+<section id="myMusic" hidden>
+<h2>My exercises</h2>
+<p>Import photos of your printed sight-reading scores. Each selected photo becomes one exercise. Choose an exercise to practise in Learning or Examination mode.</p>
+<div class="photo-tools"><label><strong>Import score photos</strong> <input id="photoImport" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple onchange="importPhotos(this)"></label></div>
+<p class="privacy-note">JPEG, PNG or WebP, up to 12 MB per photo, 120 MB total. Photos stay on this browser/device. Import them again or restore a photo backup on another device.</p>
+<p id="photoStatus" role="status">Opening local exercise library…</p>
+<h3 id="photoCount">0 saved exercises</h3>
+<div id="photoList"></div>
+<div id="photoEditor" class="assessment-panel photo-editor" hidden>
+<h3>Edit exercise</h3>
+<label>Title <input type="text" id="photoTitle" maxlength="100"></label>
+<div class="photo-tools"><button class="quiet" onclick="togglePhotoPreview()">Preview score</button><label>Add more pages <input type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple onchange="addPhotoPages(this)"></label></div>
+<div id="photoPreview" hidden></div>
+<h4>Optional checked note reference</h4>
+<p>Photos alone support display and self-assessment. To mark pitch and rhythm automatically, add the exact written notes and durations from your score. Verify them against the photo.</p>
+<label>Time signature <select id="photoMeter"><option>2/4</option><option>3/4</option><option selected>4/4</option><option>5/4</option><option>7/4</option><option>3/8</option><option>6/8</option><option>9/8</option><option>5/8</option><option>7/8</option><option>2/2</option><option>3/2</option><option>4/2</option></select></label>
+<label>Quarter-note BPM <input type="number" id="photoTempo" min="25" max="240" value="80" style="width:95px"></label>
+<small>For a dotted-quarter pulse, multiply its BPM by 1.5. This is the score's tempo guide, not a timing requirement.</small>
+<label>Written notes and durations<textarea id="photoReference" placeholder="C4:q D4:q R:h | ..."></textarea></label>
+<label>Or load a checked reference text file <input type="file" accept=".txt,text/plain" onchange="loadReferenceText(this)"></label>
+<details><summary>Reference format</summary><p>Enter written alto saxophone pitches (including any accidental implied by the key signature) with octave (C4, F#5, Eb4), then a colon and duration. Separate notes with spaces and bars with |. Use R for a rest. Duration codes: s = semiquaver, e = quaver, q = crotchet, h = minim, w = semibreve. Add a dot for a dotted note. Numeric durations are in quavers (e.g. 2/3). A trailing ~ ties a note to the following identical pitch. First and last bars may be pickups; all other bars must match the meter. One melodic line is supported. To change time signature at a barline, start the new bar with @6/8 (or another supported meter). That meter remains active until the next change. A text reference can optionally start with Title:, Meter:, and Quarter BPM: header lines. Keep the reference blank if unsure.</p></details>
+<button onclick="savePhotoEditor()">Save changes</button><button class="quiet" onclick="closePhotoEditor()">Close</button><button class="stop-button" onclick="deletePhoto()">Remove exercise</button>
+<p id="photoEditStatus" role="status"></p></div>
+<div class="photo-tools"><button onclick="exportPhotoLibrary(this)">Export photo library</button><label>Restore photo library <input type="file" accept=".json,application/json" onchange="importPhotoBackup(this)"></label></div>
+<small>Photo library backups are separate from practice history backups.</small>
+</section>
+<section id="micCheck" hidden>
+<h2>Microphone check</h2>
+<p>Use your normal playing position. Start roughly 1–1.5 metres from the saxophone, with the microphone not directly facing the bell. Keep the microphone opening clear.</p>
+<p id="micCheckSaved" class="privacy-note"></p>
+<div class="assessment-controls"><button id="micCheckStart" onclick="startMicCheck()">Start microphone check</button><button id="micCheckCancel" class="quiet" onclick="cancelMicCheck('Microphone check cancelled.')" disabled>Cancel / microphone off</button></div>
+<p id="micCheckStatus" role="status">Microphone off.</p>
+<div id="micMeterPanel" hidden><label for="micCheckMeter">Input level (relative digital signal)</label><meter id="micCheckMeter" min="-65" max="0" low="-42" high="-6" optimum="-24" value="-65"></meter><strong id="micCheckLevel">Waiting for sound</strong><small id="micCheckPeak">Peak —</small>
+<p id="micCheckPrompt"></p><progress id="micCheckProgress" max="3" value="0" hidden></progress>
+<div class="assessment-controls"><button id="micCheckMeasure" onclick="measureMicCheck()" disabled>Measure</button></div>
+</div>
+<div id="micCheckReport" hidden><h3>Input check results</h3><div class="scroll"><table id="micCheckResults"><thead><tr><th>Step</th><th>Typical level</th><th>Near-limit windows</th><th>Result</th></tr></thead><tbody id="micCheckRows"></tbody></table></div><p id="micCheckAdvice" role="status"></p><button class="quiet" onclick="tab('reading')">Go to sight-reading</button></div>
+<p class="privacy-note">This is a practical signal check, not a measurement of room sound pressure or a guaranteed clipping test. Move the device or adjust its input if necessary; the check never modifies note accuracy, pitch or rhythm thresholds. No audio is saved, no practice attempt is created, and nothing is uploaded. Repeat the check on each device and after moving the microphone.</p>
+</section>
+<section id="listen" hidden><h2>Listen &amp; record</h2><p>Play one sustained note at a time in a quiet room. The tuner shows written alto saxophone pitch and sounding concert pitch (A4 = 440 Hz).</p><div class="listenpanel"><button id="micStart" onclick="startMic()">Enable microphone</button><button id="micStop" onclick="stopMic()" disabled>Turn microphone off</button><p id="micStatus" role="status">Microphone off</p><div class="pitchbig" id="writtenPitch">—</div><small>Written alto saxophone note</small><p id="concertPitch">Concert pitch: —</p><div class="tunetrack"><span id="needle" hidden></span></div><p>Flat ← &nbsp; In tune &nbsp; → Sharp</p><strong id="cents">—</strong></div><div class="listenpanel"><h3>Record and replay</h3><button id="recStart" onclick="startRecording()" disabled>Start recording</button><button id="recStop" onclick="stopRecording()" disabled>Stop recording</button><p id="recStatus" role="status">Recordings stay on this device and are temporary unless downloaded.</p><audio id="recorded" controls hidden></audio><p><a id="recDownload" hidden>Save recording</a></p></div><small>Experimental tuner, not an automatic exam score. Microphone requires localhost or HTTPS. Reference playback and metronome turn the microphone off to avoid detecting the app itself.</small></section><section><h2>Metronome</h2><label>BPM <input id="bpm" type="number" min="30" max="240" value="80" style="width:90px"></label><label>Beats/bar <select id="beats"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>7</option></select></label><label>Subdivision <select id="sub"><option value="1">Beat</option><option value="2">Two</option><option value="3">Three</option><option value="4">Four</option></select></label><button id="metro" onclick="metro()">Start</button><button onclick="stopAudio()">Stop all audio</button><div id="dots"></div><small>For compound meter choose dotted-quarter pulse and subdivision 3.</small></section><section id="progress" hidden><h2>Practice history</h2><p id="history"></p><p id="recommend"></p><p id="split"></p><div id="automaticHistory"></div><div id="readingAutomaticHistory"></div><h3>Weekly practice (last 7 days)</h3><div id="weekly"></div><div class="scroll"><table><thead><tr><th>Exercise</th><th>Attempts</th><th>Latest</th></tr></thead><tbody id="rows"></tbody></table></div><button onclick="backup()">Export history</button><label>Import backup <input type="file" accept=".json" onchange="restore(this)"></label><button style="background:#a12626" onclick="resetHistory()">Reset practice history</button></section><footer><p id="notationStatus" role="status">Loading notation…</p><p id="offlineStatus" class="privacy-note">Checking offline app files…</p><small>Independent practice aid · <a href="https://www.abrsm.org/en-gb/syllabuses">Official syllabus</a> · <a href="https://www.abrsm.org/sites/default/files/2025-07/Woodwind%202026%20Practical%20syllabus%20%280%20ALL%29%2020250715.pdf#page=141">Grade 7 requirements</a> · Experimental technical and sight-reading assessment</small></footer></main><script src="vexflow.js"></script><script src="app.js"></script><script src="listen.js"></script><script src="assessment.js"></script><script src="reading-scoring.js"></script><script src="photo-library.js"></script><script src="reading-assessment.js"></script><script src="reading-diagnostics.js"></script><script src="reading-exam.js"></script><script src="mic-check.js"></script></html>

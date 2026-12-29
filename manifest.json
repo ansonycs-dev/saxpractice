@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "SaxPractice — Grade 7 Alto Saxophone",
+  "short_name": "SaxPractice",
+  "description": "Independent alto saxophone practice, sight-reading and local progress.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef3f2",
+  "theme_color": "#183d48",
+  "icons": [
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+  ]
+}
